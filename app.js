@@ -3,6 +3,11 @@
   document.documentElement.classList.add("js");
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (!location.hash) window.scrollTo(0, 0);
+  setTimeout(function () {
+    document.documentElement.classList.remove("intro-lock");
+    if (!location.hash) window.scrollTo(0, 0);
+  }, 2800);
+  window.addEventListener("pageshow", function (e) { if (e.persisted && !location.hash) window.scrollTo(0, 0); });
 
   var P = window.NM_PERFUMES || [];
   var BY_ID = {};

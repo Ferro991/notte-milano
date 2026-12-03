@@ -45,9 +45,9 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 /* intro */
 .intro{position:fixed;inset:0;z-index:400;pointer-events:none;animation:introGone 0s linear 2.9s forwards}
 .intro i{position:absolute;left:0;right:0;height:50.5%;background:var(--night);animation:introSplit .95s cubic-bezier(.77,0,.18,1) 1.85s forwards}
-.intro i:first-child{top:0}
-.intro i:last-child{bottom:0;--dir:1}
-.intro i:last-child{animation-name:introSplitDown}
+.intro i:nth-child(1){top:0}
+.intro i:nth-child(2){bottom:0;animation-name:introSplitDown}
+html.intro-lock,html.intro-lock body{overflow:hidden}
 .intro-mark{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;animation:introFade .45s ease 1.55s forwards}
 .intro-mark img{width:min(150px,34vw);opacity:0;transform:scale(.92);animation:introLogo 1s cubic-bezier(.2,.7,.2,1) .15s forwards}
 .intro-mark b{display:block;width:0;height:1px;background:var(--gold-light);animation:introLine .7s ease .75s forwards}
