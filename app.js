@@ -194,7 +194,11 @@
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
-  function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 30); }
+  var mbar = document.querySelector(".mobile-bar");
+  function onScroll() {
+    header.classList.toggle("is-scrolled", window.scrollY > 30);
+    if (mbar) mbar.classList.toggle("is-visible", window.scrollY > 240);
+  }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   function setMenu(open) {
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
